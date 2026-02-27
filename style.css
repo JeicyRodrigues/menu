@@ -1,0 +1,93 @@
+/* 1. RESET E FUNDO */
+body {
+    background-color: #FFC0CB; /* Seu fundo rosa */
+    font-family: 'Lexend Peta', sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+/* 2. ESTRUTURA DO MENU */
+.menu {
+    display: flex;
+    list-style: none; /* Remove as bolinhas da lista */
+    padding: 0;
+}
+
+.menu > li {
+    position: relative;
+    margin-right: 30px;
+}
+
+/* 3. REMOVENDO O TEXT-DECORATION (Sublinhado) */
+.menu a {
+    text-decoration: none; /* Remove o sublinhado azul padrão */
+    color: #000;
+    display: block;
+    padding: 10px;
+}
+
+/* 4. SUBMENUS (DROPDOWN) */
+.menu li ul {
+    display: none;
+    position: absolute;
+    background-color: #FFC0CB;
+    list-style: none;
+    padding: 10px;
+    min-width: 180px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+
+.menu li:hover > ul {
+    display: block; /* Mostra ao passar o mouse */
+}
+
+/* 5. SEU EFEITO PERSONALIZADO (BTN-ONE) */
+.btn-one {
+    position: relative;
+    transition: all 0.3s;
+    z-index: 2;
+}
+
+.btn-one:hover {
+    letter-spacing: 2px;
+}
+
+/* Borda animada (Before) */
+.btn-one::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Fica atrás do texto */
+    opacity: 0;
+    transition: all 0.3s;
+    border-top: 1px solid rgba(0,0,0,0.5);
+    border-bottom: 1px solid rgba(0,0,0,0.5);
+    transform: scale(0.1, 1);
+}
+
+.btn-one:hover::before {
+    opacity: 1; 
+    transform: scale(1, 1); 
+}
+
+/* Fundo animado (After) */
+.btn-one::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    transition: all 0.3s;
+    background-color: rgba(255,255,255,0.3); /* Fundo branco suave no hover */
+}
+
+.btn-one:hover::after {
+    opacity: 0.5; 
+    transform: scale(1, 1);
+}
